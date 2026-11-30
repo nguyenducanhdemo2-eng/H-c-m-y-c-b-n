@@ -1,0 +1,25 @@
+Bài 1 - Độ chính xác KNN: 0.9111111111111111
+Bài 2 - Tâm các cụm:
+[[-2.62082917  9.04064142]
+ [-6.88344733 -6.97359669]
+ [ 4.73638092  2.00685181]]
+
+Bài 3
+Độ chính xác KNN: 0.9111111111111111
+Độ chính xác Decision Tree: 0.9333333333333333
+              precision    recall  f1-score   support
+
+      setosa       1.00      1.00      1.00        15
+  versicolor       1.00      0.80      0.89        15
+   virginica       0.83      1.00      0.91        15
+
+    accuracy                           0.93        45
+   macro avg       0.94      0.93      0.93        45
+weighted avg       0.94      0.93      0.93        45
+
+
+Bài 4
+Logistic Regression: 0.9111111111111111
+KNN: 0.9111111111111111
+Decision Tree: 0.9333333333333333
+Mô hình có độ chính xác cao nhất: Decision Tree

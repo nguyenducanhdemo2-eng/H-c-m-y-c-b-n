@@ -1,0 +1,26 @@
+Bài 1: Đã huấn luyện Logistic Regression trên bộ dữ liệu Breast Cancer
+
+Bài 2
+Accuracy: 0.9824561403508771
+Precision: 0.9861111111111112
+Recall: 0.9861111111111112
+              precision    recall  f1-score   support
+
+   malignant       0.98      0.98      0.98        42
+      benign       0.99      0.99      0.99        72
+
+    accuracy                           0.98       114
+   macro avg       0.98      0.98      0.98       114
+weighted avg       0.98      0.98      0.98       114
+
+Bài 3 - Confusion Matrix:
+[[41  1]
+ [ 1 71]]
+
+Bài 4
+Accuracy trên Digits: 0.9722222222222222
+Mẫu 1 - Thực tế: 5 - Dự đoán: 5
+Mẫu 2 - Thực tế: 2 - Dự đoán: 2
+Mẫu 3 - Thực tế: 8 - Dự đoán: 8
+Mẫu 4 - Thực tế: 1 - Dự đoán: 8
+Mẫu 5 - Thực tế: 7 - Dự đoán: 7
