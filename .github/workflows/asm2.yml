@@ -1,0 +1,30 @@
+name: Build ASM2 model
+
+on:
+  push:
+    paths:
+      - "assignment2/asm2.py"
+      - "assignment2/requirements.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: pip install -r assignment2/requirements.txt
+      - name: Train and save results
+        run: python assignment2/asm2.py
+      - name: Commit trained model and charts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assignment2/model.pkl assignment2/ket_qua
+          git diff --cached --quiet || (git commit -m "Add ASM2 trained model and results" && git push)
