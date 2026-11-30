@@ -1,0 +1,16 @@
+{
+  "du_lieu": "titanic_processed.csv",
+  "so_dong": 891,
+  "tap_train": 712,
+  "tap_test": 179,
+  "mo_hinh_tot_nhat": "Random Forest",
+  "tham_so_tot_nhat": {
+    "model__max_depth": null,
+    "model__min_samples_leaf": 3,
+    "model__n_estimators": 50
+  },
+  "cv_accuracy": 0.8245,
+  "test_accuracy": 0.8045,
+  "test_precision": 0.8036,
+  "test_recall": 0.6522
+}
