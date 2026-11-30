@@ -1,0 +1,35 @@
+name: Run Lab 4 and Lab 5
+
+on:
+  push:
+    paths:
+      - lab4.py
+      - lab5.py
+      - .github/workflows/labs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: pip install scikit-learn matplotlib numpy
+      - name: Run labs
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python lab4.py > lab4_output.txt
+          python lab5.py > lab5_output.txt
+      - name: Commit charts and results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab4_confusion_matrix.png lab5_kmeans.png lab4_output.txt lab5_output.txt
+          git diff --cached --quiet || (git commit -m "Add Lab 4 and Lab 5 results" && git push)
