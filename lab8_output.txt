@@ -1,0 +1,26 @@
+Bài 1
+Kích thước dữ liệu: (500, 8)
+Số mẫu Train: 375
+Số mẫu Test: 125
+
+Bài 2
+Accuracy Logistic Regression: 0.88
+
+Bài 3
+Tham số tốt nhất: {'model__max_depth': 10, 'model__n_estimators': 200}
+Cross-Validation Accuracy: 0.9119999999999999
+Random Forest Accuracy: 0.904
+              precision    recall  f1-score   support
+
+           0       0.89      0.92      0.91        63
+           1       0.92      0.89      0.90        62
+
+    accuracy                           0.90       125
+   macro avg       0.90      0.90      0.90       125
+weighted avg       0.90      0.90      0.90       125
+
+
+Bài 4
+Đã lưu mô hình vào lab8_model.pkl
+Nhãn thực tế của mẫu: 1
+Dự đoán từ mô hình đã tải: 1
