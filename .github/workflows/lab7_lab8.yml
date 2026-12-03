@@ -1,0 +1,35 @@
+name: Run Lab 7 and Lab 8
+
+on:
+  push:
+    paths:
+      - lab7.py
+      - lab8.py
+      - .github/workflows/lab7_lab8.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python libraries
+        run: pip install numpy pandas scikit-learn matplotlib joblib
+      - name: Run Lab 7 and Lab 8
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python lab7.py > lab7_output.txt
+          python lab8.py > lab8_output.txt
+      - name: Save model and results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab7_output.txt lab8_output.txt lab8_model.pkl lab8_confusion_matrix.png
+          git diff --cached --quiet || (git commit -m "Add Lab 7 and Lab 8 results" && git push)
