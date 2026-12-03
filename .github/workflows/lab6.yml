@@ -1,0 +1,32 @@
+name: Run Lab 6
+
+on:
+  push:
+    paths:
+      - lab6.py
+      - .github/workflows/lab6.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-lab6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: pip install numpy matplotlib scikit-learn
+      - name: Run Lab 6
+        env:
+          MPLBACKEND: Agg
+        run: python lab6.py > lab6_output.txt
+      - name: Commit outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab6_output.txt lab6_overfitting.png
+          git diff --cached --quiet || (git commit -m "Add Lab 6 results" && git push)
