@@ -1,0 +1,28 @@
+Bài 1 - Bậc 1 - MSE Train: 0.16705636597205648
+Bài 1 - Bậc 4 - MSE Train: 0.018650126779487623
+Bài 1 - Bậc 15 - MSE Train: 0.015633359377105437
+Bậc 1: Underfitting, mô hình quá đơn giản nên có Bias cao.
+Bậc 4: Mô hình phù hợp hơn với quy luật dữ liệu.
+Bậc 15: Overfitting, mô hình bám sát nhiễu nên có Variance cao.
+
+Bài 2
+Accuracy của 5 lần chạy: [0.80833333 0.71944444 0.79665738 0.82729805 0.79108635]
+Accuracy trung bình: 0.7885639121015166
+
+Bài 3
+Tham số tốt nhất: {'knn__n_neighbors': 7, 'knn__weights': 'uniform'}
+Accuracy cao nhất: 0.9701288619779538
+
+Bài 4
+Tham số tốt nhất: {'svc__C': 0.1, 'svc__kernel': 'linear'}
+Accuracy Cross-Validation: 0.9862068965517242
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        12
+     class_1       0.93      1.00      0.97        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+
